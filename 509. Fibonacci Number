@@ -1,0 +1,42 @@
+ class Solution {
+    int count=0;
+    int[] memo = new int[31];
+
+    // Tabulation(bottom - up approach)
+    public int fib(int n) {
+
+        if(n<=1) return n;
+
+        int[] tab = new int[n+1];
+        tab[0] = 0;
+        tab[1] = 1;
+
+        for(int i = 2; i<=n; i++){
+            count++;
+            tab[i] = tab[i-1] + tab[i-2];
+        }
+        return tab[n];  
+    }
+    // Recusrion
+    public int fibRec(int n){
+        count++;
+        if(n<=1){
+            return n;
+        }
+        return fibRec(n-1) + fibRec(n-2);
+    }
+
+    //Memoization (top - bottom approach)
+
+    public int fibMemo(int n){
+        count++;
+        if(n<=1){
+            return n;
+        }
+        if(memo[n]!=-1){
+            return memo[n];
+        }
+        memo[n] = fibMemo(n-1) + fibMemo(n-2);
+        return memo[n];
+    }
+}
